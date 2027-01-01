@@ -3,8 +3,17 @@
 
 $ErrorActionPreference = "Stop"
 $Root = Split-Path -Parent $MyInvocation.MyCommand.Path
+$PSExe = "C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe"
+if (-not (Test-Path $PSExe)) {
+    $PSExe = (Get-Process -Id $PID).Path
+}
 
 Write-Host "=== SafePay AI Local Launcher ===" -ForegroundColor Cyan
+
+# 0. Ensure uploaded scam-awareness illustrations are copied into frontend\public\images\
+if ((Test-Path "$Root\copy-images.ps1") -and (-not (Test-Path "$Root\frontend\public\images\scam-police-video.png"))) {
+    & "$Root\copy-images.ps1"
+}
 
 # 1. Ensure environment files exist
 if (-not (Test-Path "$Root\ml-service\.env")) {
@@ -22,7 +31,7 @@ if (-not (Test-Path "$Root\frontend\.env.local")) {
 
 # 2. Launch Python ML Service (Port 8000)
 Write-Host "Starting Python ML Service on http://localhost:8000 ..." -ForegroundColor Yellow
-Start-Process powershell -ArgumentList @(
+Start-Process $PSExe -ArgumentList @(
     "-NoExit",
     "-Command",
     "Set-Location '$Root\ml-service'; " +
@@ -35,7 +44,7 @@ Start-Process powershell -ArgumentList @(
 
 # 3. Launch Express Backend API (Port 5000)
 Write-Host "Starting Express Backend on http://localhost:5000 ..." -ForegroundColor Yellow
-Start-Process powershell -ArgumentList @(
+Start-Process $PSExe -ArgumentList @(
     "-NoExit",
     "-Command",
     "Set-Location '$Root\backend'; " +
@@ -45,7 +54,7 @@ Start-Process powershell -ArgumentList @(
 
 # 4. Launch Next.js Frontend (Port 3000)
 Write-Host "Starting Next.js Frontend on http://localhost:3000 ..." -ForegroundColor Yellow
-Start-Process powershell -ArgumentList @(
+Start-Process $PSExe -ArgumentList @(
     "-NoExit",
     "-Command",
     "Set-Location '$Root\frontend'; " +

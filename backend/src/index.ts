@@ -7,8 +7,10 @@ import authRoutes from "./routes/auth";
 import coercionRoutes from "./routes/coercion";
 import dashboardRoutes from "./routes/dashboard";
 import emergencyRoutes from "./routes/emergency";
+import eventsRoutes from "./routes/events";
 import transactionRoutes from "./routes/transactions";
 import trustedContactsRoutes from "./routes/trustedContacts";
+import { eventHub } from "./services/eventHub";
 
 const app = express();
 
@@ -41,6 +43,7 @@ app.get("/api/health", async (_req, res) => {
     service: "safepay-ai-backend",
     database_mode: dbMode,
     ml_service_reachable: mlReachable,
+    active_live_monitors: eventHub.getActiveClientCount(),
     timestamp: new Date().toISOString(),
   });
 });
@@ -52,6 +55,7 @@ app.use("/api/dashboard", dashboardRoutes);
 app.use("/api/coercion", coercionRoutes);
 app.use("/api/trusted-contacts", trustedContactsRoutes);
 app.use("/api/emergency-guidance", emergencyRoutes);
+app.use("/api/events", eventsRoutes);
 
 // 404 handler
 app.use((_req, res) => {

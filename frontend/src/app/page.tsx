@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { Logo } from "@/components/Logo";
 import { Navbar } from "@/components/Navbar";
+import { ScamIllustrationCard } from "@/components/ScamIllustrationCard";
 
 const HOW_IT_WORKS = [
   {
@@ -97,9 +98,9 @@ export default function LandingPage() {
       <Navbar />
 
       {/* Hero Section */}
-      <section className="relative overflow-hidden bg-navy-900 text-white">
+      <section className="scan-overlay relative overflow-hidden bg-navy-900 text-white">
         <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 py-20 sm:px-6 lg:grid-cols-2 lg:px-8 lg:py-24">
-          <div>
+          <div className="animate-page-enter">
             <div className="inline-flex items-center gap-2 rounded-full border border-navy-600 bg-navy-800 px-3.5 py-1 text-xs font-medium text-emerald-400">
               <ShieldCheck className="h-3.5 w-3.5" />
               AI-Powered Digital Payment Coercion Protection
@@ -110,10 +111,8 @@ export default function LandingPage() {
             </h1>
 
             <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg">
-              Scammers impersonate police officers, CBI officials, or bank staff to frighten
-              victims into urgent transfers while isolating them from family. SafePay AI adds
-              an intelligent, consent-based protection layer that detects both transaction
-              anomalies and psychological coercion before money is sent.
+              SafePay AI detects unusual transactions and psychological coercion—like fake
+              police or bank calls—before you send money.
             </p>
 
             <div className="mt-8 flex flex-wrap gap-3">
@@ -131,14 +130,10 @@ export default function LandingPage() {
                 Try Demo Account
               </Link>
             </div>
-
-            <p className="mt-5 text-xs text-slate-400">
-              Hackathon simulation environment · No real bank accounts or live payments are connected.
-            </p>
           </div>
 
           {/* Right illustrative preview panel */}
-          <div className="rounded-2xl border border-navy-700 bg-navy-800/90 p-6 shadow-xl">
+          <div className="animate-float-slow rounded-2xl border border-navy-600/80 bg-navy-800/90 p-6 shadow-2xl ring-1 ring-white/5 backdrop-blur-sm">
             <div className="flex items-center justify-between border-b border-navy-700 pb-4">
               <div>
                 <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
@@ -198,20 +193,75 @@ export default function LandingPage() {
       {/* Illustrative Statistics */}
       <section className="border-b border-slate-200 bg-slate-50">
         <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-          <p className="mb-6 text-center text-xs font-semibold uppercase tracking-wider text-slate-500">
-            System Highlights (Illustrative / Demo Figures)
-          </p>
           <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
             {DEMO_STATS.map((stat) => (
               <div
                 key={stat.label}
-                className="rounded-xl border border-slate-200 bg-white p-5 text-center shadow-sm"
+                className="card-interactive p-5 text-center"
               >
                 <p className="text-3xl font-extrabold text-navy-900">{stat.value}</p>
                 <p className="mt-1 text-sm font-semibold text-slate-800">{stat.label}</p>
                 <p className="mt-0.5 text-xs text-slate-500">{stat.note}</p>
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Real-World Coercion Tactics Visual Gallery */}
+      <section className="py-20 bg-white">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-2xl text-center">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-red-200 bg-red-50 px-3 py-1 text-xs font-semibold text-red-700">
+              <ShieldAlert className="h-3.5 w-3.5" />
+              Recognize the Manipulation
+            </span>
+            <h2 className="mt-4 text-3xl font-bold tracking-tight text-navy-900">
+              Real Coercion Scams SafePay AI Helps Stop
+            </h2>
+            <p className="mt-3 text-base text-slate-600">
+              Scammers rely on fear, fake uniforms, urgency, and secrecy. Visual awareness paired
+              with real-time AI alerts protects victims before money is transferred.
+            </p>
+          </div>
+
+          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            <ScamIllustrationCard
+              src="/images/scam-police-video.png"
+              alt="Scammer impersonating a police officer on a video call"
+              badge="Digital Arrest"
+              title="Fake Police Video Calls"
+              caption="Fraudsters pose as police or CBI officers on video calls to frighten citizens into silence."
+              tone="red"
+              className="animate-page-enter stagger-1"
+            />
+            <ScamIllustrationCard
+              src="/images/scam-password-call.jpg"
+              alt="Masked scammer asking an elderly woman for her banking password"
+              badge="Credential Theft"
+              title="Password & OTP Traps"
+              caption="Never share passwords, OTPs, or UPI PINs with anyone claiming to be from bank support."
+              tone="amber"
+              className="animate-page-enter stagger-2"
+            />
+            <ScamIllustrationCard
+              src="/images/scam-money-call.png"
+              alt="Scammer pressuring a woman over a phone call to steal money"
+              badge="Urgent Transfer"
+              title="Forced Transfer Pressure"
+              caption="High-pressure phone tactics demand immediate transfers before victims can verify facts."
+              tone="red"
+              className="animate-page-enter stagger-3"
+            />
+            <ScamIllustrationCard
+              src="/images/scam-police-calling.png"
+              alt="Fake police calling screen controlled by a hidden scammer"
+              badge="Impersonation"
+              title="Spoofed Authority Calls"
+              caption="Real police, courts, and banks never threaten arrest or ask for verification deposits."
+              tone="navy"
+              className="animate-page-enter stagger-4"
+            />
           </div>
         </div>
       </section>
@@ -235,7 +285,7 @@ export default function LandingPage() {
               return (
                 <div
                   key={item.step}
-                  className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm"
+                  className="card-interactive p-6"
                 >
                   <div className="flex items-center justify-between">
                     <span className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-navy-900 text-white">
@@ -273,7 +323,7 @@ export default function LandingPage() {
               return (
                 <div
                   key={feat.title}
-                  className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm"
+                  className="card-interactive p-6"
                 >
                   <span className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-navy-900">
                     <Icon className="h-5 w-5" />

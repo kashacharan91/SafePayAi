@@ -2,6 +2,7 @@ import { Router } from "express";
 import { z } from "zod";
 import { store } from "../db/store";
 import { AuthenticatedRequest, requireAuth } from "../middleware/auth";
+import { eventHub } from "../services/eventHub";
 
 const router = Router();
 
@@ -100,6 +101,19 @@ router.post(
 
     await store.updateTransactionStatus(tx.id, userId, "verification_requested");
 
+    eventHub.emitAlert({
+      user_id: userId,
+      type: "verification_requested",
+      severity: "info",
+      title: "Trusted Contact Verification Sent",
+      message: `Optional verification request logged for ${contact.contact_name} regarding ₹${Number(tx.amount).toLocaleString("en-IN")} to ${tx.recipient_name}.`,
+      transaction_id: tx.id,
+      recipient_name: tx.recipient_name,
+      amount: Number(tx.amount),
+      risk_score: tx.risk_score,
+      risk_level: tx.risk_level,
+    });
+
     res.status(201).json({
       verification_request: requestRecord,
       message: `Consent-based verification request logged for ${contact.contact_name}. (Simulated in demo mode.)`,
@@ -134,6 +148,25 @@ router.patch(
         parsed.data.status === "cancelled" ? "cancelled" : "paused"
       );
     }
+
+    eventHub.emitAlert({
+      user_id: req.user!.id,
+      type: "verification_updated",
+      severity:
+        parsed.data.status === "flagged"
+          ? "critical"
+          : parsed.data.status === "approved"
+            ? "success"
+            : "warning",
+      title: `Verification ${parsed.data.status.charAt(0).toUpperCase() + parsed.data.status.slice(1)}`,
+      message:
+        parsed.data.status === "flagged"
+          ? "Your trusted contact flagged this payment as a possible scam. Payment remains paused."
+          : parsed.data.status === "approved"
+            ? "Your trusted contact marked this simulated payment as safe."
+            : "Trusted contact verification request was cancelled.",
+      transaction_id: updated.transaction_id,
+    });
 
     res.json({ verification_request: updated });
   }

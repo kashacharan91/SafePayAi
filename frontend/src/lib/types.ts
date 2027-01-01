@@ -135,3 +135,28 @@ export interface EmergencyGuidance {
   redFlags: string[];
   disclaimer: string;
 }
+
+export type AlertSeverity = "info" | "success" | "warning" | "critical";
+export type AlertEventType =
+  | "transaction_analysed"
+  | "transaction_status_updated"
+  | "verification_requested"
+  | "verification_updated"
+  | "coercion_alert"
+  | "system";
+
+export interface LiveNotification {
+  id: string;
+  user_id: string;
+  type: AlertEventType;
+  severity: AlertSeverity;
+  title: string;
+  message: string;
+  transaction_id?: string;
+  recipient_name?: string;
+  amount?: number;
+  risk_score?: number;
+  risk_level?: RiskLevel;
+  read: boolean;
+  created_at: string;
+}

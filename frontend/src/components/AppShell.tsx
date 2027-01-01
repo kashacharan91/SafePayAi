@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect } from "react";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { Loader2, Shield } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 import { Navbar } from "./Navbar";
@@ -14,6 +14,7 @@ interface AppShellProps {
 export function AppShell({ children, requireAuth = true }: AppShellProps) {
   const { user, loading } = useAuth();
   const router = useRouter();
+  const pathname = usePathname();
 
   useEffect(() => {
     if (requireAuth && !loading && !user) {
@@ -38,19 +39,20 @@ export function AppShell({ children, requireAuth = true }: AppShellProps) {
   return (
     <div className="min-h-screen flex flex-col bg-slate-50">
       <Navbar />
-      <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-8 sm:px-6 lg:px-8">
+      <main
+        key={pathname}
+        className="animate-page-enter mx-auto w-full max-w-7xl flex-1 px-4 py-8 sm:px-6 lg:px-8"
+      >
         {children}
       </main>
       <footer className="border-t border-slate-200 bg-white">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 py-4 text-xs text-slate-500 sm:flex-row sm:px-6 lg:px-8">
           <div className="flex items-center gap-1.5">
             <Shield className="h-3.5 w-3.5 text-navy-700" />
-            <span>
-              SafePay AI Simulation Environment — No real bank accounts or actual payments are processed.
-            </span>
+            <span>SafePay AI · Simulated Payment Safety</span>
           </div>
           <span>
-            India Cybercrime Helpline:{" "}
+            Cybercrime Helpline:{" "}
             <strong className="text-red-700">1930</strong> ·{" "}
             <a
               href="https://cybercrime.gov.in/"

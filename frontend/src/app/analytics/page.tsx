@@ -68,8 +68,7 @@ export default function AnalyticsPage() {
         <div>
           <h1 className="text-2xl font-bold text-navy-900">Fraud & Coercion Analytics</h1>
           <p className="mt-1 text-sm text-slate-600">
-            Admin/demo analytics dashboard showing risk distribution, anomaly frequency, and
-            detection performance across labelled demo scenarios.
+            Risk distribution, common warning signals, and scenario accuracy.
           </p>
         </div>
 
@@ -328,11 +327,11 @@ export default function AnalyticsPage() {
         {/* Risk Breakdown Modal */}
         {selectedTx && (
           <div
-            className="fixed inset-0 z-50 flex items-center justify-center bg-navy-950/70 p-4 backdrop-blur-sm"
+            className="animate-fade-in fixed inset-0 z-50 flex items-center justify-center bg-navy-950/70 p-4 backdrop-blur-sm"
             role="dialog"
             aria-modal="true"
           >
-            <div className="w-full max-w-lg rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl">
+            <div className="animate-modal-in w-full max-w-lg rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl">
               <div className="flex items-start justify-between">
                 <div>
                   <RiskBadge level={selectedTx.risk_level} score={selectedTx.risk_score} />
@@ -369,10 +368,6 @@ export default function AnalyticsPage() {
                     </div>
                   </div>
                   <p className="text-slate-700">{selectedTx.risk_assessment.explanation}</p>
-                  <p className="text-[11px] text-slate-500">
-                    Model: {selectedTx.risk_assessment.model_name} (
-                    {selectedTx.risk_assessment.scoring_source})
-                  </p>
                 </div>
               ) : (
                 <p className="mt-4 text-sm text-slate-500">No detailed breakdown available.</p>

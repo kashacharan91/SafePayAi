@@ -14,6 +14,7 @@ import {
   XCircle,
 } from "lucide-react";
 import { AppShell } from "@/components/AppShell";
+import { ScamIllustrationCard } from "@/components/ScamIllustrationCard";
 import { apiRequest } from "@/lib/api";
 import { formatDateTime, formatINR } from "@/lib/format";
 import { Transaction, TrustedContact, VerificationRequest } from "@/lib/types";
@@ -169,12 +170,27 @@ function TrustedContactsContent() {
   return (
     <AppShell>
       <div className="space-y-6">
-        <div>
-          <h1 className="text-2xl font-bold text-navy-900">Trusted Contact Verification</h1>
-          <p className="mt-1 text-sm text-slate-600">
-            Consent-based safety network. Add family or close friends you can consult before
-            completing an unusual or pressured payment.
-          </p>
+        <div className="grid gap-6 rounded-2xl border border-navy-200 bg-navy-900 p-6 text-white md:grid-cols-3 md:items-center shadow-lg">
+          <div className="md:col-span-2">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/20 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-300 border border-emerald-400/30">
+              Break the Isolation Tactic
+            </span>
+            <h1 className="mt-2.5 text-2xl font-bold">Trusted Contact Verification</h1>
+            <p className="mt-1 text-sm text-slate-300">
+              Scammers tell victims not to inform family so they stay frightened and isolated.
+              Add trusted family members or friends you can consult before completing an unusual
+              or pressured payment.
+            </p>
+          </div>
+          <ScamIllustrationCard
+            src="/images/scam-police-video.png"
+            alt="Fake police video call isolation tactic"
+            badge="Verify With Family"
+            aspect="wide"
+            float
+            tone="navy"
+            className="border-navy-600 bg-navy-800/90"
+          />
         </div>
 
         {error && (

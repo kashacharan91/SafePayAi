@@ -10,6 +10,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { AppShell } from "@/components/AppShell";
+import { ScamIllustrationCard } from "@/components/ScamIllustrationCard";
 import { apiRequest } from "@/lib/api";
 import { EmergencyGuidance } from "@/lib/types";
 
@@ -157,6 +158,15 @@ export default function EmergencyPage() {
             <p className="mt-1 text-xs text-slate-600">
               No bank, police officer, or government official will ever ask you for:
             </p>
+            <div className="mt-4">
+              <ScamIllustrationCard
+                src="/images/scam-password-call.jpg"
+                alt="Masked scammer asking for banking password"
+                badge="Never Share"
+                aspect="wide"
+                tone="red"
+              />
+            </div>
             <ul className="mt-4 space-y-2.5">
               {guidance.neverShare.map((item, idx) => (
                 <li
@@ -178,6 +188,15 @@ export default function EmergencyPage() {
             <p className="mt-1 text-xs text-slate-600">
               If any of these occur during a phone or video call, disconnect immediately:
             </p>
+            <div className="mt-4">
+              <ScamIllustrationCard
+                src="/images/scam-police-calling.png"
+                alt="Fake police calling screen awareness"
+                badge="Scam Tactic"
+                aspect="wide"
+                tone="amber"
+              />
+            </div>
             <ul className="mt-4 space-y-2.5">
               {guidance.redFlags.map((flag, idx) => (
                 <li

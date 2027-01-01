@@ -36,12 +36,9 @@ export function CoercionQuestionnaire({
 }: CoercionQuestionnaireProps) {
   return (
     <div className="space-y-4">
-      <div className="flex items-start gap-2.5 rounded-lg border border-navy-200 bg-navy-900/5 p-3 text-xs text-navy-800">
-        <Lock className="mt-0.5 h-4 w-4 shrink-0 text-navy-700" />
-        <p>
-          <strong>Privacy First:</strong> These answers are voluntarily provided by you. SafePay AI
-          does not record calls, read messages, or monitor your device in the background.
-        </p>
+      <div className="flex items-center gap-2 rounded-lg border border-navy-200 bg-navy-50 px-3 py-2 text-xs text-navy-800">
+        <Lock className="h-3.5 w-3.5 shrink-0 text-navy-700" />
+        <p>Your answers stay private and are never shared or recorded.</p>
       </div>
 
       {COERCION_QUESTIONS.map((q, index) => {

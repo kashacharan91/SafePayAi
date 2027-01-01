@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { formatINR } from "@/lib/format";
 import { RiskAssessment, Transaction } from "@/lib/types";
+import { ScamIllustrationCard } from "./ScamIllustrationCard";
 
 interface SmartWarningModalProps {
   open: boolean;
@@ -33,12 +34,12 @@ export function SmartWarningModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-navy-950/75 p-4 backdrop-blur-sm"
+      className="animate-fade-in fixed inset-0 z-50 flex items-center justify-center bg-navy-950/75 p-4 backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
       aria-labelledby="smart-warning-title"
     >
-      <div className="w-full max-w-xl overflow-hidden rounded-2xl border border-red-300 bg-white shadow-2xl">
+      <div className="animate-modal-in w-full max-w-xl overflow-hidden rounded-2xl border border-red-300 bg-white shadow-2xl">
         {/* Top alert banner */}
         <div className="flex items-start justify-between bg-red-600 px-6 py-5 text-white">
           <div className="flex items-start gap-3">
@@ -63,13 +64,25 @@ export function SmartWarningModal({
 
         {/* Content */}
         <div className="space-y-4 px-6 py-5">
-          <p className="text-sm font-medium leading-relaxed text-slate-800">
-            Someone may be pressuring you to transfer{" "}
-            <strong className="text-navy-900">{formatINR(transaction.amount)}</strong> to{" "}
-            <strong className="text-navy-900">{transaction.recipient_name}</strong>. Government
-            agencies, police, courts, and banks <strong>do not</strong> require you to transfer
-            money to prove your innocence or verify your account.
-          </p>
+          <div className="grid gap-4 sm:grid-cols-5 sm:items-center">
+            <div className="sm:col-span-2">
+              <ScamIllustrationCard
+                src="/images/scam-police-calling.png"
+                alt="Scammer impersonating police officer on phone call"
+                badge="Impersonation Risk"
+                aspect="video"
+                float
+                tone="red"
+              />
+            </div>
+            <p className="text-sm font-medium leading-relaxed text-slate-800 sm:col-span-3">
+              Someone may be pressuring you to transfer{" "}
+              <strong className="text-navy-900">{formatINR(transaction.amount)}</strong> to{" "}
+              <strong className="text-navy-900">{transaction.recipient_name}</strong>. Government
+              agencies, police, courts, and banks <strong>do not</strong> require you to transfer
+              money to prove your innocence or verify your account.
+            </p>
+          </div>
 
           {assessment.coercion_indicators.length > 0 && (
             <div className="rounded-xl border border-red-200 bg-red-50 p-3.5">

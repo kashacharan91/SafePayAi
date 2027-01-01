@@ -22,11 +22,20 @@ export function Logo({ variant = "dark", size = "md" }: LogoProps) {
         <ShieldCheck className={iconSize} strokeWidth={2.2} />
       </span>
       <span
-        className={`${textSize} font-bold tracking-tight ${
+        className={`inline-flex items-center gap-1.5 ${textSize} font-bold tracking-tight ${
           variant === "light" ? "text-white" : "text-navy-900"
         }`}
       >
-        SafePay <span className={variant === "light" ? "text-emerald-400" : "text-emerald-600"}>AI</span>
+        <span>SafePay</span>
+        <span
+          className={`rounded-md px-1.5 py-0.5 text-[11px] font-extrabold tracking-wide ${
+            variant === "light"
+              ? "bg-emerald-500/20 text-emerald-300 border border-emerald-400/30"
+              : "bg-emerald-50 text-emerald-700 border border-emerald-200"
+          }`}
+        >
+          AI
+        </span>
       </span>
     </span>
   );

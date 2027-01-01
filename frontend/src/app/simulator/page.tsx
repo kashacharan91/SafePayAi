@@ -11,6 +11,7 @@ import {
 import { AppShell } from "@/components/AppShell";
 import { CoercionQuestionnaire } from "@/components/CoercionQuestionnaire";
 import { RiskResultPanel } from "@/components/RiskResultPanel";
+import { ScamIllustrationCard } from "@/components/ScamIllustrationCard";
 import { SmartWarningModal } from "@/components/SmartWarningModal";
 import { apiRequest } from "@/lib/api";
 import { DEMO_SCENARIOS, DemoScenario } from "@/lib/scenarios";
@@ -390,6 +391,23 @@ export default function SimulatorPage() {
                 <h2 className="text-base font-bold text-navy-900">
                   Coercion Detection Safety Questionnaire
                 </h2>
+              </div>
+
+              <div className="mt-4 grid gap-3 sm:grid-cols-2">
+                <ScamIllustrationCard
+                  src="/images/scam-money-call.png"
+                  alt="Phone call pressure scam awareness"
+                  badge="Pause & Verify"
+                  aspect="wide"
+                  tone="amber"
+                />
+                <ScamIllustrationCard
+                  src="/images/scam-police-calling.png"
+                  alt="Fake police calling screen awareness"
+                  badge="No Digital Arrest"
+                  aspect="wide"
+                  tone="red"
+                />
               </div>
 
               <CoercionQuestionnaire

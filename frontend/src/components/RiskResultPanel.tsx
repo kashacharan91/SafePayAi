@@ -5,7 +5,6 @@ import Link from "next/link";
 import {
   AlertTriangle,
   CheckCircle2,
-  Cpu,
   PauseCircle,
   PhoneCall,
   ShieldAlert,
@@ -54,7 +53,7 @@ export function RiskResultPanel({
       : "bg-emerald-600";
 
   return (
-    <div className={`overflow-hidden rounded-xl border-2 bg-white shadow-sm ${borderColor}`}>
+    <div className={`animate-page-enter overflow-hidden rounded-2xl border-2 bg-white shadow-md ${borderColor}`}>
       {/* Header */}
       <div className={`flex flex-wrap items-center justify-between gap-4 border-b p-5 ${headerBg} ${borderColor}`}>
         <div>
@@ -99,7 +98,7 @@ export function RiskResultPanel({
             </div>
             <div className="mt-2 h-2 overflow-hidden rounded-full bg-slate-200">
               <div
-                className={`h-full rounded-full transition-all ${
+                className={`animate-bar-grow h-full rounded-full transition-all duration-700 ${
                   assessment.anomaly_score >= 50 ? "bg-amber-500" : "bg-emerald-600"
                 }`}
                 style={{ width: `${Math.min(100, assessment.anomaly_score)}%` }}
@@ -117,7 +116,7 @@ export function RiskResultPanel({
             </div>
             <div className="mt-2 h-2 overflow-hidden rounded-full bg-slate-200">
               <div
-                className={`h-full rounded-full transition-all ${
+                className={`animate-bar-grow h-full rounded-full transition-all duration-700 ${
                   assessment.coercion_score >= 20
                     ? "bg-red-600"
                     : assessment.coercion_score > 0
@@ -136,17 +135,16 @@ export function RiskResultPanel({
         {/* Overall bar */}
         <div>
           <div className="flex items-center justify-between text-xs text-slate-600 mb-1">
-            <span>Combined Risk Level</span>
-            <span className="inline-flex items-center gap-1 text-[11px] font-medium text-slate-500">
-              <Cpu className="h-3.5 w-3.5" />
-              {assessment.scoring_source === "ml_service"
-                ? "Python Isolation Forest ML Service"
-                : "Backend Explainable Rule Engine (ML offline fallback)"}
+            <span className="font-semibold text-navy-900">Overall Risk Level</span>
+            <span className="font-bold text-navy-900 tabular-nums">
+              {Math.round(transaction.risk_score)}/100
             </span>
           </div>
           <div className="h-2.5 overflow-hidden rounded-full bg-slate-200">
             <div
-              className={`h-full rounded-full transition-all ${scoreBarColor}`}
+              className={`animate-bar-grow relative h-full rounded-full transition-all duration-700 ${scoreBarColor} ${
+                isHigh ? "risk-bar-shimmer" : ""
+              }`}
               style={{ width: `${Math.min(100, transaction.risk_score)}%` }}
             />
           </div>
@@ -259,10 +257,6 @@ export function RiskResultPanel({
               </button>
             )}
         </div>
-
-        <p className="text-[11px] text-slate-500">
-          Note: SafePay AI never automatically blocks legitimate payments based solely on an AI score. This is a simulated risk assessment and does not guarantee fraud detection.
-        </p>
       </div>
     </div>
   );

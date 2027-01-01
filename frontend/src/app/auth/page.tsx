@@ -3,7 +3,7 @@
 import React, { Suspense, useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { AlertCircle, ArrowRight, Loader2, Lock, ShieldCheck } from "lucide-react";
+import { AlertCircle, ArrowLeft, Loader2, LogIn, ShieldCheck } from "lucide-react";
 import { Logo } from "@/components/Logo";
 import { useAuth } from "@/context/AuthContext";
 
@@ -12,6 +12,7 @@ function AuthFormContent() {
   const initialMode = searchParams.get("mode") === "register" ? "register" : "login";
 
   const [mode, setMode] = useState<"login" | "register">(initialMode);
+  const [expanded, setExpanded] = useState(initialMode === "register");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
@@ -52,202 +53,199 @@ function AuthFormContent() {
 
   const fillDemoCredentials = () => {
     setMode("login");
+    setExpanded(true);
     setEmail("demo@safepay.ai");
     setPassword("SafePay@2026");
     setError(null);
   };
 
+  const toggleMode = () => {
+    setMode((prev) => (prev === "login" ? "register" : "login"));
+    setExpanded(true);
+    setError(null);
+  };
+
+  const boxHeight = expanded
+    ? mode === "register"
+      ? "h-[540px]"
+      : "h-[450px]"
+    : "h-[168px]";
+  const boxWidth = expanded ? "w-[min(92vw,400px)]" : "w-[min(92vw,340px)]";
+
   return (
-    <div className="min-h-screen grid lg:grid-cols-2">
-      {/* Left branding panel */}
-      <div className="hidden flex-col justify-between bg-navy-900 p-12 text-white lg:flex">
-        <Link href="/">
-          <Logo variant="light" />
+    <div className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-[#1e1e26] px-4 py-10 text-white">
+      {/* Subtle ambient glow dots */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed -top-24 -left-24 h-80 w-80 rounded-full bg-[#ff2770]/10 blur-3xl"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed -bottom-24 -right-24 h-80 w-80 rounded-full bg-[#45f3ff]/10 blur-3xl"
+      />
+
+      {/* Top minimal bar */}
+      <div className="fixed top-0 left-0 right-0 z-20 mx-auto flex max-w-6xl items-center justify-between px-6 py-5">
+        <Link href="/" className="transition-transform hover:scale-[1.02]">
+          <Logo variant="light" size="sm" />
         </Link>
-        <div className="max-w-md space-y-4">
-          <div className="inline-flex items-center gap-2 rounded-full border border-navy-600 bg-navy-800 px-3 py-1 text-xs font-medium text-emerald-400">
-            <ShieldCheck className="h-3.5 w-3.5" />
-            Protected Session
-          </div>
-          <h1 className="text-3xl font-extrabold leading-tight">
-            Defend against payment coercion before funds leave your account.
-          </h1>
-          <p className="text-sm leading-relaxed text-slate-300">
-            Run realistic payment simulations, answer consent-based coercion checks, manage
-            trusted contacts, and inspect explainable Isolation Forest risk scores.
-          </p>
-        </div>
-        <div className="rounded-xl border border-navy-700 bg-navy-800 p-4 text-xs text-slate-300">
-          <div className="flex items-center gap-2 font-semibold text-white">
-            <Lock className="h-4 w-4 text-emerald-400" />
-            Privacy & Demo Notice
-          </div>
-          <p className="mt-1.5">
-            Supports Supabase Authentication in production and a local demo mode for instant
-            evaluation. No real banking credentials are ever requested.
-          </p>
-        </div>
+        <Link
+          href="/"
+          className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-xs font-medium text-slate-300 transition-colors hover:bg-white/10 hover:text-white"
+        >
+          <ArrowLeft className="h-3.5 w-3.5" />
+          Back
+        </Link>
       </div>
 
-      {/* Right form panel */}
-      <div className="flex flex-col justify-center bg-slate-50 px-6 py-12 sm:px-12">
-        <div className="mx-auto w-full max-w-md">
-          <div className="mb-6 lg:hidden">
-            <Link href="/">
-              <Logo />
-            </Link>
-          </div>
+      {/* Animated Expanding Dual-Neon Box */}
+      <div
+        onMouseEnter={() => setExpanded(true)}
+        onClick={() => {
+          if (!expanded) setExpanded(true);
+        }}
+        className={`neon-login-box ${boxWidth} ${boxHeight} cursor-pointer ${
+          expanded ? "cursor-default" : ""
+        }`}
+      >
+        <div
+          className={`relative z-10 flex h-full w-full flex-col items-center px-9 transition-all duration-500 ${
+            expanded ? "justify-center py-8" : "justify-center"
+          }`}
+        >
+          {/* Compact Recessed Header Pill */}
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              setExpanded(true);
+            }}
+            className={`flex items-center justify-center gap-2.5 tracking-[0.22em] font-bold uppercase text-white transition-all duration-500 ${
+              expanded
+                ? "mb-5 text-lg"
+                : "w-full rounded-xl bg-black/25 px-6 py-5 text-xl shadow-[inset_0_10px_22px_rgba(0,0,0,0.45)] border-b border-white/25"
+            }`}
+          >
+            <LogIn
+              className="h-5 w-5 text-[#ff2770]"
+              style={{ filter: "drop-shadow(0 0 8px #ff2770)" }}
+            />
+            <span>{mode === "login" ? "LOGIN" : "SIGN UP"}</span>
+            <ShieldCheck
+              className="h-5 w-5 text-[#ff2770]"
+              style={{ filter: "drop-shadow(0 0 8px #ff2770)" }}
+            />
+          </button>
 
-          <div className="card p-8">
-            <div className="mb-6 flex rounded-lg bg-slate-100 p-1">
-              <button
-                type="button"
-                onClick={() => {
-                  setMode("login");
-                  setError(null);
-                }}
-                className={`flex-1 rounded-md py-2 text-sm font-semibold transition-colors ${
-                  mode === "login"
-                    ? "bg-white text-navy-900 shadow-sm"
-                    : "text-slate-600 hover:text-navy-900"
-                }`}
-              >
-                Log In
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setMode("register");
-                  setError(null);
-                }}
-                className={`flex-1 rounded-md py-2 text-sm font-semibold transition-colors ${
-                  mode === "register"
-                    ? "bg-white text-navy-900 shadow-sm"
-                    : "text-slate-600 hover:text-navy-900"
-                }`}
-              >
-                Create Account
-              </button>
-            </div>
-
-            <h2 className="text-xl font-bold text-navy-900">
-              {mode === "login" ? "Welcome back" : "Create your SafePay AI account"}
-            </h2>
-            <p className="mt-1 text-sm text-slate-600">
-              {mode === "login"
-                ? "Sign in to access your safety dashboard and payment simulator."
-                : "Register to start simulating transactions and testing coercion protection."}
+          {!expanded && (
+            <p className="mt-3 text-[11px] font-medium tracking-wide text-slate-400 animate-pulse">
+              Hover or click to unlock
             </p>
+          )}
 
+          {/* Expandable Form Content */}
+          <div
+            className={`w-full overflow-hidden transition-all duration-500 ease-out ${
+              expanded
+                ? "max-h-[420px] opacity-100 translate-y-0"
+                : "max-h-0 opacity-0 translate-y-6 pointer-events-none"
+            }`}
+          >
             {error && (
-              <div className="mt-4 flex items-start gap-2 rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-800">
-                <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
+              <div className="mb-3 flex items-start gap-2 rounded-2xl border border-[#ff2770]/50 bg-[#ff2770]/10 px-3.5 py-2 text-xs text-pink-100">
+                <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#ff2770]" />
                 <span>{error}</span>
               </div>
             )}
 
-            <form onSubmit={handleSubmit} className="mt-5 space-y-4">
+            <form onSubmit={handleSubmit} className="space-y-3.5">
               {mode === "register" && (
-                <div>
-                  <label className="mb-1 block text-xs font-semibold text-slate-700">
-                    Full Name
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    value={name}
-                    onChange={(e) => setName(e.target.value)}
-                    placeholder="e.g. Aarav Sharma"
-                    className="input-field"
-                  />
-                </div>
+                <input
+                  type="text"
+                  required={mode === "register"}
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  placeholder="Full Name"
+                  className="w-full rounded-full border border-white/70 bg-black/20 px-5 py-2.5 text-sm text-white placeholder-slate-400 outline-none transition-all focus:border-[#45f3ff] focus:shadow-[0_0_12px_rgba(69,243,255,0.3)]"
+                />
               )}
 
-              <div>
-                <label className="mb-1 block text-xs font-semibold text-slate-700">
-                  Email Address
-                </label>
-                <input
-                  type="email"
-                  required
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="you@example.com"
-                  className="input-field"
-                />
-              </div>
+              <input
+                type="email"
+                required
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="Email"
+                className="w-full rounded-full border border-white/70 bg-black/20 px-5 py-2.5 text-sm text-white placeholder-slate-400 outline-none transition-all focus:border-[#45f3ff] focus:shadow-[0_0_12px_rgba(69,243,255,0.3)]"
+              />
 
               {mode === "register" && (
-                <div>
-                  <label className="mb-1 block text-xs font-semibold text-slate-700">
-                    Phone Number (Optional)
-                  </label>
-                  <input
-                    type="tel"
-                    value={phone}
-                    onChange={(e) => setPhone(e.target.value)}
-                    placeholder="+91-98000-00000"
-                    className="input-field"
-                  />
-                </div>
+                <input
+                  type="tel"
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
+                  placeholder="Phone (Optional)"
+                  className="w-full rounded-full border border-white/70 bg-black/20 px-5 py-2.5 text-sm text-white placeholder-slate-400 outline-none transition-all focus:border-[#45f3ff] focus:shadow-[0_0_12px_rgba(69,243,255,0.3)]"
+                />
               )}
 
-              <div>
-                <label className="mb-1 block text-xs font-semibold text-slate-700">
-                  Password
-                </label>
-                <input
-                  type="password"
-                  required
-                  minLength={mode === "register" ? 8 : 1}
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  placeholder={mode === "register" ? "At least 8 characters" : "Enter your password"}
-                  className="input-field"
-                />
-              </div>
+              <input
+                type="password"
+                required
+                minLength={mode === "register" ? 8 : 1}
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="Password"
+                className="w-full rounded-full border border-white/70 bg-black/20 px-5 py-2.5 text-sm text-white placeholder-slate-400 outline-none transition-all focus:border-[#45f3ff] focus:shadow-[0_0_12px_rgba(69,243,255,0.3)]"
+              />
 
-              <button type="submit" disabled={submitting} className="btn-primary w-full py-2.5">
+              <button
+                type="submit"
+                disabled={submitting}
+                className="neon-cyan-btn mt-1 flex w-full items-center justify-center gap-2 rounded-full py-2.5 text-sm font-bold disabled:opacity-60"
+              >
                 {submitting ? (
                   <>
                     <Loader2 className="h-4 w-4 animate-spin" />
                     {mode === "login" ? "Signing in..." : "Creating account..."}
                   </>
+                ) : mode === "login" ? (
+                  "Sign in"
                 ) : (
-                  <>
-                    {mode === "login" ? "Sign In" : "Create Account"}
-                    <ArrowRight className="h-4 w-4" />
-                  </>
+                  "Create account"
                 )}
               </button>
             </form>
 
-            {/* Quick demo credentials helper */}
-            <div className="mt-5 rounded-lg border border-slate-200 bg-slate-50 p-3 text-xs text-slate-600">
-              <div className="flex items-center justify-between gap-2">
-                <div>
-                  <p className="font-semibold text-navy-900">Local Demo Account</p>
-                  <p className="mt-0.5">demo@safepay.ai / SafePay@2026</p>
-                </div>
-                <button
-                  type="button"
-                  onClick={fillDemoCredentials}
-                  className="rounded-md border border-slate-300 bg-white px-2.5 py-1 text-xs font-semibold text-navy-900 hover:bg-slate-100"
-                >
-                  Auto-fill
-                </button>
-              </div>
+            {/* Bottom links */}
+            <div className="mt-4 flex items-center justify-between px-1 text-xs">
+              <button
+                type="button"
+                onClick={fillDemoCredentials}
+                className="font-medium text-slate-300 transition-colors hover:text-[#45f3ff]"
+              >
+                Use Demo Account
+              </button>
+              <button
+                type="button"
+                onClick={toggleMode}
+                className="font-semibold text-[#ff2770] transition-opacity hover:opacity-80"
+                style={{ textShadow: "0 0 10px rgba(255,39,112,0.45)" }}
+              >
+                {mode === "login" ? "Sign up" : "Log in"}
+              </button>
             </div>
           </div>
-
-          <p className="mt-4 text-center text-xs text-slate-500">
-            Need urgent help?{" "}
-            <Link href="/emergency" className="font-semibold text-red-700 hover:underline">
-              Visit Emergency Assistance (1930)
-            </Link>
-          </p>
         </div>
       </div>
+
+      {/* Subtle emergency link */}
+      <p className="mt-8 text-xs text-slate-400">
+        Need urgent help?{" "}
+        <Link href="/emergency" className="font-semibold text-[#45f3ff] hover:underline">
+          Cybercrime Helpline 1930
+        </Link>
+      </p>
     </div>
   );
 }
@@ -256,8 +254,8 @@ export default function AuthPage() {
   return (
     <Suspense
       fallback={
-        <div className="flex min-h-screen items-center justify-center bg-slate-50">
-          <Loader2 className="h-6 w-6 animate-spin text-navy-900" />
+        <div className="flex min-h-screen items-center justify-center bg-[#1e1e26]">
+          <Loader2 className="h-6 w-6 animate-spin text-[#45f3ff]" />
         </div>
       }
     >

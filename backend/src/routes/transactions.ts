@@ -2,6 +2,7 @@ import { Router } from "express";
 import { z } from "zod";
 import { store } from "../db/store";
 import { AuthenticatedRequest, requireAuth } from "../middleware/auth";
+import { eventHub } from "../services/eventHub";
 import { analyseTransactionWithML } from "../services/mlClient";
 
 const router = Router();
@@ -101,6 +102,48 @@ router.post("/analyse", requireAuth, async (req: AuthenticatedRequest, res) => {
       }
     );
 
+    // Emit real-time alert to all connected browser tabs for this user
+    if (mlResult.risk_level === "HIGH") {
+      eventHub.emitAlert({
+        user_id: userId,
+        type: "coercion_alert",
+        severity: "critical",
+        title: "URGENT: Potential Payment Coercion Detected",
+        message: `₹${Number(transaction.amount).toLocaleString("en-IN")} to ${transaction.recipient_name} scored ${Math.round(transaction.risk_score)}/100 (HIGH). Pause and verify before proceeding.`,
+        transaction_id: transaction.id,
+        recipient_name: transaction.recipient_name,
+        amount: Number(transaction.amount),
+        risk_score: transaction.risk_score,
+        risk_level: transaction.risk_level,
+      });
+    } else if (mlResult.risk_level === "MEDIUM") {
+      eventHub.emitAlert({
+        user_id: userId,
+        type: "transaction_analysed",
+        severity: "warning",
+        title: "Financial Anomaly Warning",
+        message: `₹${Number(transaction.amount).toLocaleString("en-IN")} to ${transaction.recipient_name} scored ${Math.round(transaction.risk_score)}/100 (MEDIUM). Review details before confirming.`,
+        transaction_id: transaction.id,
+        recipient_name: transaction.recipient_name,
+        amount: Number(transaction.amount),
+        risk_score: transaction.risk_score,
+        risk_level: transaction.risk_level,
+      });
+    } else {
+      eventHub.emitAlert({
+        user_id: userId,
+        type: "transaction_analysed",
+        severity: "success",
+        title: "Payment Check Passed",
+        message: `₹${Number(transaction.amount).toLocaleString("en-IN")} to ${transaction.recipient_name} appears safe (${Math.round(transaction.risk_score)}/100).`,
+        transaction_id: transaction.id,
+        recipient_name: transaction.recipient_name,
+        amount: Number(transaction.amount),
+        risk_score: transaction.risk_score,
+        risk_level: transaction.risk_level,
+      });
+    }
+
     res.status(201).json({
       transaction,
       risk_assessment: assessment,
@@ -147,6 +190,20 @@ router.patch("/:id/status", requireAuth, async (req: AuthenticatedRequest, res) 
     res.status(404).json({ error: "Transaction not found." });
     return;
   }
+
+  eventHub.emitAlert({
+    user_id: req.user!.id,
+    type: "transaction_status_updated",
+    severity: parsed.data.status === "paused" || parsed.data.status === "cancelled" ? "warning" : "info",
+    title: "Transaction Status Updated",
+    message: `${updated.recipient_name} (₹${Number(updated.amount).toLocaleString("en-IN")}) marked as ${parsed.data.status.replace(/_/g, " ")}.`,
+    transaction_id: updated.id,
+    recipient_name: updated.recipient_name,
+    amount: Number(updated.amount),
+    risk_score: updated.risk_score,
+    risk_level: updated.risk_level,
+  });
+
   res.json({ transaction: updated });
 });
 
