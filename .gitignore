@@ -1,0 +1,27 @@
+# Dependencies
+node_modules/
+frontend/.next/
+backend/dist/
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+backend/.env
+frontend/.env.local
+ml-service/.env
+
+# Local demo database
+backend/data/local-store.json
+
+# Saved model artifacts (regenerated via train_model.py)
+ml-service/model/isolation_forest.joblib
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db

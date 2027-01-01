@@ -1,0 +1,51 @@
+amount,beneficiary_is_new,recent_tx_count,transaction_hour,amount_ratio_to_avg,is_anomaly,expected_risk_level,scenario
+850,0,1,10,0.19,0,LOW,Normal coffee and transit
+1200,0,2,12,0.27,0,LOW,Normal lunch order
+2000,0,2,14,0.44,0,LOW,Normal grocery payment
+2500,0,1,18,0.56,0,LOW,Normal utility bill
+3200,0,2,11,0.71,0,LOW,Normal pharmacy bill
+4500,0,1,16,1.00,0,LOW,Normal monthly subscription
+5200,0,2,19,1.16,0,LOW,Normal family dinner
+1800,0,3,13,0.40,0,LOW,Normal bookstore order
+6400,0,2,15,1.42,0,LOW,Normal clothing purchase
+3800,0,1,9,0.84,0,LOW,Normal commute pass
+9500,0,2,17,2.11,0,LOW,Normal home repair
+1400,0,1,20,0.31,0,LOW,Normal food delivery
+4200,0,2,12,0.93,0,LOW,Normal clinic visit
+7600,0,1,11,1.69,0,LOW,Normal electronics accessory
+2900,0,3,15,0.64,0,LOW,Normal stationery
+11200,0,2,14,2.49,0,LOW,Normal rent share
+5500,0,1,18,1.22,0,LOW,Normal insurance installment
+6800,0,2,16,1.51,0,LOW,Normal education fee
+15000,0,1,13,3.33,0,LOW,Normal appliance repair
+3100,0,2,10,0.69,0,LOW,Normal household supplies
+4800,1,1,14,1.07,0,LOW,Small new vendor payment
+2200,1,2,11,0.49,0,LOW,New local bakery
+8900,0,2,15,1.98,0,LOW,Regular travel booking
+12500,0,1,17,2.78,0,LOW,Regular tuition fee
+4100,0,2,12,0.91,0,LOW,Regular supermarket
+1850,0,1,19,0.41,0,LOW,Regular mobile recharge
+6000,0,2,13,1.33,0,LOW,Regular gym membership
+9200,0,1,16,2.04,0,LOW,Regular car service
+3400,0,2,10,0.76,0,LOW,Regular pet care
+16500,0,2,14,3.67,0,LOW,Regular medical test
+4900,0,1,12,1.09,0,LOW,Regular streaming bundle
+2750,0,2,18,0.61,0,LOW,Regular bakery order
+13800,0,1,15,3.07,0,LOW,Regular furniture deposit
+7200,0,2,11,1.60,0,LOW,Regular school books
+5100,0,3,16,1.13,0,LOW,Regular fuel refill
+2400,0,1,14,0.53,0,LOW,Regular dry cleaning
+10500,0,2,13,2.33,0,LOW,Regular flight add-on
+3900,0,1,17,0.87,0,LOW,Regular pharmacy refill
+8100,0,2,10,1.80,0,LOW,Regular home maintenance
+1900,0,2,19,0.42,0,LOW,Regular streaming movie
+300000,1,6,22,66.67,1,MEDIUM,Scenario 2: Unusual large transfer (no coercion)
+250000,1,5,23,55.56,1,MEDIUM,Large late-night vendor transfer
+180000,1,4,2,40.00,1,MEDIUM,Unusual overnight equipment order
+420000,1,7,1,93.33,1,MEDIUM,Sudden high-value new beneficiary
+150000,1,5,21,33.33,1,MEDIUM,Unusually frequent large transfer
+500000,1,5,23,111.11,1,HIGH,Scenario 3: Digital arrest impersonation scam
+350000,1,6,22,77.78,1,HIGH,Fake police verification transfer
+750000,1,8,1,166.67,1,HIGH,CBI impersonation coercion scam
+220000,1,7,23,48.89,1,HIGH,Threatened arrest isolation scam
+480000,1,6,0,106.67,1,HIGH,Court notice coercion demand
